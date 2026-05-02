@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Advance Trips</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+header{
+text-align:center;
+padding:22px;
+background:#111;
+border-bottom:2px solid red;
+box-shadow:0 0 12px rgba(255,0,0,.4);
+}
+
+h1{
+font-size:30px;
+letter-spacing:2px;
+}
+
+.neon-counter{
+margin:20px auto;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+#vcount{
+color:#00ff66;
+}
+
+.search-box{
+max-width:500px;
+margin:20px auto;
+padding:0 15px;
+}
+
+#searchInput{
+width:100%;
+padding:14px 18px;
+border:2px solid red;
+background:#111;
+color:#fff;
+border-radius:30px;
+font-size:17px;
+outline:none;
+box-shadow:0 0 12px rgba(255,0,0,.3);
+}
+
+#searchInput:focus{
+box-shadow:0 0 15px red;
+}
+
+.wrap{
+max-width:800px;
+margin:auto;
+padding:15px;
+}
+
+.file-box{
+background:#111;
+border:1px solid red;
+padding:20px;
+margin:16px 0;
+border-radius:14px;
+text-align:center;
+transition:.3s;
+}
+
+.file-box:hover{
+transform:scale(1.02);
+box-shadow:0 0 15px rgba(255,0,0,.4);
+}
+
+.file-name{
+font-size:18px;
+font-weight:bold;
+margin-bottom:14px;
+}
+
+.open-btn{
+display:inline-block;
+padding:12px 24px;
+background:red;
+color:#fff;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+.open-btn:active{
+transform:scale(.97);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Advance Trips</h1>
+<div>YT. Advance Trips 😃</div>
+</header>
+
+<div class="neon-counter">
+👥 Live Users: <span id="vcount">0</span>
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="🔎 Search file name...">
+</div>
+
+<div class="wrap" id="list"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase,ref,onValue,set,onDisconnect } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const app=initializeApp({
+apiKey:"AIzaSyCNyo_rv0ZNOwnYw9KabjcNVKY5M8XdTus",
+authDomain:"xtraaa-gaming.firebaseapp.com",
+projectId:"xtraaa-gaming",
+storageBucket:"xtraaa-gaming.firebasestorage.app",
+messagingSenderId:"385705070484",
+appId:"1:385705070484:web:f7cf957f0e9147a5354981"
+});
+
+const db=getDatabase(app);
+
+const vcount=document.getElementById("vcount");
+
+// Live Online Counter
+const uid="u"+Date.now();
+const userRef=ref(db,"online/"+uid);
+
+set(userRef,true);
+onDisconnect(userRef).remove();
+
+onValue(ref(db,"online"),snap=>{
+vcount.innerText=snap.size||snap.numChildren()||0;
+});
+
+// Files Loader + Search
+let allFiles=[];
+
+onValue(ref(db,"files"),snap=>{
+allFiles=[];
+
+snap.forEach(item=>{
+allFiles.push(item.val());
+});
+
+showFiles(allFiles);
+});
+
+function showFiles(files){
+let html="";
+
+files.forEach(data=>{
+html+=`
+<div class='file-box'>
+<div class='file-name'>📁 ${data.name}</div>
+<a class='open-btn' href='${data.url}' target='_blank'>OPEN</a>
+</div>
+`;
+});
+
+document.getElementById("list").innerHTML=html;
+}
+
+document.addEventListener("input",function(e){
+if(e.target.id==="searchInput"){
+let v=e.target.value.toLowerCase();
+
+let filtered=allFiles.filter(f=>
+f.name.toLowerCase().includes(v)
+);
+
+showFiles(filtered);
+}
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+YT.( Advance Trips ) 😃
